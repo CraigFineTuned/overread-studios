@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-ZA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games, stories &amp; creative tools · Overread Studios</title>
+<meta name="description" content="A South African independent studio. Explore our games, fiction and free practical guides to SQLite and launch graphics.">
+<meta name="theme-color" content="#112c27">
+<link rel="canonical" href="https://craigfinetuned.github.io/overread-studios/">
+<meta property="og:type" content="website"><meta property="og:title" content="Games, stories &amp; creative tools · Overread Studios"><meta property="og:description" content="A South African independent studio. Explore our games, fiction and free practical guides to SQLite and launch graphics.">
+<meta property="og:url" content="https://craigfinetuned.github.io/overread-studios/">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="40" height="40">Overread <span>Studios</span></a>
+<nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#guides">Guides</a><a href="index.html#studio">Studio</a><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap intro"><div class="opening">
+<p class="kicker"><i></i>Independent studio · South Africa</p>
+<h1>Find what’s<br>easy to <em>miss.</em></h1>
+<p class="lede">We make games about choices, write fiction and build practical tools for people making things of their own.</p>
+<div class="actions"><a class="button" href="#work">Explore the work <b>↓</b></a><a href="#guides">Free guides ↘</a></div></div>
+<img class="scene" src="assets/crossing.svg" width="680" height="600" alt="A traveller stands beneath a great arch at sunset, surrounded by a map of the stars."></div></section>
+<section class="wrap block" id="work"><div class="sectionhead"><h2>Selected work</h2><div class="filters" hidden aria-label="Filter selected work" role="group"><button aria-pressed="true">All work</button><button aria-pressed="false">Games</button><button aria-pressed="false">Fiction</button><button aria-pressed="false">Tools</button></div></div>
+<div class="grid">
+<article data-kind="Games"><div class="art lattice"><div class="sigil">✦</div><div class="arches"></div><strong>LATTICE</strong></div>
+<p class="tag">Tactical adventure · In development</p><h3>Automata: Lattice</h3><p>Choose a champion, cross the gate and earn your first companion. How you position your crew changes what happens in battle.</p><details><summary>Inside Book One</summary><p>The Ledger and the original opening offer two ways in. In the Archive Quarter, even the route you take to file a record matters. The Journal keeps track of what you’ve done.</p></details></article>
+<article data-kind="Games"><div class="art grove"><div class="flower" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i></i></div><strong>Eightfold Grove</strong></div>
+<p class="tag">Number puzzle · Closed testing</p><h3>Eightfold Grove</h3><p>Plant numbers on a small board and plan your next row. Learn the rules in Guided Practice, then try a run of your own.</p><details><summary>More from Eightfold</summary><p>Field Notes is a short solo puzzle prototype. Read the original playtest brief to see how we approached a ten-minute game.</p><a href="https://itch.io/t/7349988/eightfold-field-notes-volunteer-testers-wanted-for-a-10-minute-solo-puzzle">Read the Field Notes brief ↗</a></details></article>
+<article data-kind="Fiction"><div class="art book"><div><small>✧</small>The First<br><em>Writing</em><small>CRAIG VRAAGOM</small></div></div><p class="tag">Fiction · Kindle and paperback</p><h3>The First Writing</h3><p>A novel by Craig Vraagom. Explore the book, read the description and choose a reading format on Amazon.</p><a href="https://www.amazon.com/dp/B0HKKJ3WD9">Find the book ↗</a></article>
+<article data-kind="Tools"><div class="art tools"><img src="assets/launch-card-1.png" alt="Sample feed cover"><img src="assets/launch-story.png" alt="Matching story artwork"></div><p class="tag">Creator tool · Offline browser editor</p><h3>Launch Graphics Editor</h3><p>Turn one announcement into a feed cover and a vertical story. Edit both headlines locally and export a pair of editable SVGs.</p><a href="launch-graphics.html">See the design example →</a></article>
+</div></section>
+<section class="guides" id="guides"><div class="wrap block"><p class="kicker">Free studio guides</p><h2>Try it yourself</h2>
+<a class="lesson" href="sqlite-and-or.html"><span>01 / SQLite</span><strong>Which orders can leave the depot?</strong><b>↗</b></a>
+<a class="lesson" href="launch-graphics.html"><span>02 / Design</span><strong>One launch, two graphics</strong><b>↗</b></a></div></section>
+<section class="wrap block about" id="studio"><div class="orbit"><strong>Overread</strong><small>STUDIOS</small></div><div><p class="kicker">About the studio</p><h2>Why Overread?</h2><p>Our name started as a verb in Automata. Today it’s a reminder to look again. A single move can change a puzzle. A pair of parentheses can change which orders leave a depot.</p><p>Based in South Africa, Overread Studios brings together Craig Vraagom’s games, writing, creator tools and short lessons. Follow the studio or send us a question below.</p></div></section>
+</main>
+<script>
+const filters=document.querySelector('.filters')
+filters.hidden=false
+filters.addEventListener('click',event=>{
+ const button=event.target.closest('button')
+ if(!button)return
+ for(const b of filters.children)b.setAttribute('aria-pressed',String(b===button))
+ for(const card of document.querySelectorAll('[data-kind]')) card.hidden=button.textContent!=='All work'&&card.dataset.kind!==button.textContent
+})
+</script><footer id="contact"><div class="wrap"><div class="talk"><div><p class="kicker">Correspondence</p><h2>Get in touch</h2><a class="mail" href="mailto:overreadstudios@gmail.com">overreadstudios@gmail.com ↗</a></div>
+<div><h3>Studio profiles</h3><a href="https://www.linkedin.com/company/overread-studios/">LinkedIn ↗</a><a href="https://za.pinterest.com/overreadstudios/">Pinterest ↗</a><a href="https://www.reddit.com/user/OverreadStudios/">Reddit ↗</a></div>
+<div><h3>Find our work</h3><a href="https://craigfinetuned.itch.io/">itch.io ↗</a><a href="https://craigverse8.gumroad.com/">Gumroad ↗</a><a href="https://eduki.com/de/material/2467014/beginner-sql-practice-and-or-with-worked-answers">Eduki ↗</a><a href="https://www.amazon.com/dp/B0HKKJ3WD9">Amazon ↗</a></div></div>
+<div class="end"><span>© Overread Studios 2026 · South Africa</span><a href="#main">Back to top ↑</a></div></div></footer></body></html>

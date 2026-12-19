@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-ZA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which orders can leave the depot? · Overread Studios</title>
+<meta name="description" content="A five-minute SQL challenge with a SQLite example and a worked solution.">
+<meta name="theme-color" content="#112c27">
+<link rel="canonical" href="https://craigfinetuned.github.io/overread-studios/sqlite-and-or.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Which orders can leave the depot? · Overread Studios"><meta property="og:description" content="A five-minute SQL challenge with a SQLite example and a worked solution.">
+<meta property="og:url" content="https://craigfinetuned.github.io/overread-studios/sqlite-and-or.html">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="studio.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="40" height="40">Overread <span>Studios</span></a>
+<nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#guides">Guides</a><a href="index.html#studio">Studio</a><a href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></nav></div></header><main class="reading" id="main">
+<p class="eyebrow">Free lesson · Five minutes</p>
+<h1>Which orders can leave the depot?</h1>
+<p>Only ready orders can leave. They also need to be high priority or heading north. Pick the IDs that qualify before you run the query.</p>
+<table><thead><tr><th>ID</th><th>State</th><th>Priority</th><th>Region</th></tr></thead><tbody><tr><td>101</td><td>ready</td><td>high</td><td>south</td></tr><tr><td>102</td><td>ready</td><td>low</td><td>north</td></tr><tr><td>104</td><td>ready</td><td>low</td><td>south</td></tr><tr><td>105</td><td>hold</td><td>high</td><td>north</td></tr></tbody></table>
+<h2>Spot the bug in this SQLite query</h2>
+<p>Copy the whole example into SQLite. It uses temporary example rows, so you can run it without creating a table.</p>
+<pre><code>WITH orders(id, state, priority, region) AS (
+  VALUES (101,'ready','high','south'),
+         (102,'ready','low','north'),
+         (104,'ready','low','south'),
+         (105,'hold','high','north')
+)
+SELECT id FROM orders
+WHERE state = 'ready' AND priority = 'high'
+   OR region = 'north'
+ORDER BY id;</code></pre>
+<details><summary>Show the result and fix</summary>
+<p>The query returns <strong>101, 102 and 105</strong>. SQLite evaluates AND before OR. That gives every order heading north a way onto the list, including the one on hold.</p>
+<p>Group the alternatives so that both require a ready order. Replace the WHERE clause with this version.</p>
+<pre><code>WHERE state = 'ready'
+  AND (priority = 'high' OR region = 'north')</code></pre>
+<p>Now only <strong>101 and 102</strong> qualify. Change 105 to ready and run it again. Can you predict the new list?</p></details>
+<h2>Teach the next two cases</h2><p>Our English-language pack includes delivery and help desk exercises, setup data, staged hints and worked SQLite solutions. Eduki’s shop is in German.</p>
+<a class="cta" href="https://eduki.com/de/material/2467014/beginner-sql-practice-and-or-with-worked-answers?utm_source=overread_portfolio&amp;utm_medium=organic&amp;utm_campaign=sqlite_lesson">Get the €2.99 exercises on Eduki</a><p><a href="index.html#guides">← All guides</a></p></main><footer id="contact"><div class="wrap"><div class="talk"><div><p class="kicker">Correspondence</p><h2>Get in touch</h2><a class="mail" href="mailto:overreadstudios@gmail.com">overreadstudios@gmail.com ↗</a></div>
+<div><h3>Studio profiles</h3><a href="https://www.linkedin.com/company/overread-studios/">LinkedIn ↗</a><a href="https://za.pinterest.com/overreadstudios/">Pinterest ↗</a><a href="https://www.reddit.com/user/OverreadStudios/">Reddit ↗</a></div>
+<div><h3>Find our work</h3><a href="https://craigfinetuned.itch.io/">itch.io ↗</a><a href="https://craigverse8.gumroad.com/">Gumroad ↗</a><a href="https://eduki.com/de/material/2467014/beginner-sql-practice-and-or-with-worked-answers">Eduki ↗</a><a href="https://www.amazon.com/dp/B0HKKJ3WD9">Amazon ↗</a></div></div>
+<div class="end"><span>© Overread Studios 2026 · South Africa</span><a href="#main">Back to top ↑</a></div></div></footer></body></html>
