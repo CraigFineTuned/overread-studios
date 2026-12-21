@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>First use · SQLite practice</title>
+<style>
+:root{color-scheme:light;--ink:#183531;--muted:#496259;--line:#afc0b3;--paper:#fffcf2;--code:#173c34}
+*{box-sizing:border-box}body{margin:0;background:#e2ebe3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{background:var(--paper);max-width:720px;margin:auto;min-height:100vh;padding:clamp(17px,5vw,44px)}
+header{border-bottom:1px solid var(--line);margin-bottom:21px;padding-bottom:17px}h1{font:700 clamp(32px,7vw,48px)/1.06 Georgia,serif;margin:0 0 10px}h2{font-size:20px;margin:20px 0 8px}p,ul,ol{margin:0 0 11px}ul,ol{padding-left:25px}.sub,.hint{color:var(--muted)}code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);color:#f7fff5;padding:12px;border-radius:8px;margin:9px 0 10px;line-height:1.6}
+.check{background:#e4efdf;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}.check p{margin-bottom:0}label{font-weight:700}input,button{font:inherit;min-height:44px;border-radius:6px;border:1px solid #496259;padding:7px 10px}input{width:6em;background:#fffefa}button{background:#17493e;color:white;font-weight:700;margin-left:4px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #98451b;outline-offset:2px}
+#feedback{margin-top:6px}details{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0}section+section{border-top:1px solid var(--line);margin-top:18px}
+</style>
+</head>
+<body><main>
+<header><p><a href="sqlite-and-or.html">Back to the SQLite lesson</a></p>
+<h1>Start your SQLite practice</h1>
+<p class="sub">Beginner SQL Practice: AND &amp; OR with Worked Answers · Eduki item 2467014</p>
+<p>You’ll need the practice ZIP and Python 3 on your computer.</p>
+</header>
+<section><h2>1. Extract the practice files</h2>
+<ol>
+<li>If the downloaded ZIP contains an item folder with <code>Quellenverzeichnis.pdf</code>, extract that archive first.</li>
+<li>Extract <code>beginner-sql-and-or-practice-eduki.zip</code>. Open its extracted folder and confirm it contains all three files:</li>
+</ol>
+<ul><li><code>setup.sql</code></li><li><code>learner-instructions-and-staged-hints.md</code></li><li><code>solutions.sql</code></li></ul>
+<p>On Windows, right-click each ZIP and choose <strong>Extract All</strong>. Open the extracted folder before continuing.</p>
+</section>
+<section><h2>2. Load the practice data</h2>
+<p>Open a terminal in the folder containing <code>setup.sql</code>. On Windows 11, right-click empty space in the folder and choose <strong>Open in Terminal</strong>.</p>
+<p>At the terminal prompt, type <code>python</code> and press Enter. When you see <code>&gt;&gt;&gt;</code>, enter these four lines one at a time:</p>
+<pre id="setup"><code>import sqlite3
+db = sqlite3.connect(':memory:')
+db.executescript(open('setup.sql', encoding='utf-8').read())
+print(db.execute('SELECT COUNT(*) FROM deliveries').fetchone()[0])</code></pre>
+<form id="check" class="check">
+<label for="count">What number did Python print?</label>
+<div><input id="count" type="text" inputmode="numeric" autocomplete="off"><button>Check</button></div>
+<p id="feedback" role="status">The expected count is 20. This checks setup without showing a solution.</p>
+</form>
+</section>
+<section><h2>3. Try your first query</h2>
+<p>At the same <code>&gt;&gt;&gt;</code> prompt, enter this example. It shows the first two rows in ID order so you can see the data you’ll filter.</p>
+<pre id="query"><code>print(db.execute('SELECT * FROM deliveries ORDER BY id LIMIT 2').fetchall())</code></pre>
+<p>Open <code>learner-instructions-and-staged-hints.md</code> and go straight to Case A. Setup is already complete for this session. Replace the example SQL inside <code>db.execute(...)</code> with your own query. Try both cases before opening <code>solutions.sql</code>.</p>
+</section>
+<details><summary>If you get stuck</summary>
+<p><strong>Python can’t find <code>setup.sql</code>.</strong> Confirm you extracted both ZIP layers. Open the terminal in the folder containing the SQL file, then start Python again.</p>
+<p><strong>A table already exists.</strong> You’ve run setup in this session. If you want a fresh start, type <code>exit()</code> at the Python prompt, run <code>python</code> again and repeat step 2. Closing Python clears this practice database.</p>
+<p><strong>No SQLite command line.</strong> Use the Python prompt steps above. They use Python’s built-in <code>sqlite3</code> module.</p>
+</details>
+</main>
+<script>
+"use strict";
+const form = document.getElementById("check");
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const count = document.getElementById("count").value.trim();
+  document.getElementById("feedback").textContent = count === "20"
+    ? "Setup check passed. Go to step 3."
+    : "Look for 20. If Python printed an error, open “If you get stuck” below.";
+});
+</script>
+</body>
+</html>
